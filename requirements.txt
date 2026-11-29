@@ -1,5 +1,6 @@
 fastapi
 uvicorn[standard]
 asyncpg
-passlib[bcrypt]
 python-multipart
+websockets
+httpx
