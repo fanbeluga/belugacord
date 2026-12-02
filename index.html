@@ -1,94 +1,235 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <title>BelugaCord</title>
-    <style>
-        body {
-            margin: 0;
-            font-family: 'Inter', sans-serif;
-            /* Зеленый - Оранжевый градиент */
-            background: linear-gradient(135deg, #11998e, #f2994a); 
-            background-size: 400% 400%;
-            animation: gradientMove 15s ease infinite;
-            color: white;
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>BelugaCord x GudraWorld — Официальный Мессенджер</title>
+<style>
+:root {
+  --bg: #050a05;
+  --bg2: #0a120a;
+  --ac: #22c55e;
+  --ac2: #f97316;
+  --ac3: #4ade80;
+  --tx: #e8f5e9;
+  --td: #81c784;
+  --tm: #4caf50;
+  --glass: rgba(34, 197, 94, 0.05);
+  --gb: rgba(34, 197, 94, 0.15);
+}
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Courier New',monospace; -webkit-tap-highlight-color:transparent; }
+body { 
+  background: var(--bg); 
+  background-image: 
+    radial-gradient(circle at 20% 20%, rgba(34, 197, 94, 0.1), transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(249, 115, 22, 0.08), transparent 50%);
+  color: var(--tx); 
+  min-height: 100vh; 
+  display: flex; 
+  flex-direction: column;
+  align-items: center; 
+  justify-content: center; 
+  padding: 20px;
+  overflow-x: hidden;
+}
 
-        @keyframes gradientMove {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
+.cp-corner { position:fixed; width:30px; height:30px; z-index:5; pointer-events:none; }
+.cp-corner.tl { top:10px; left:10px; border-top:2px solid var(--ac); border-left:2px solid var(--ac); }
+.cp-corner.tr { top:10px; right:10px; border-top:2px solid var(--ac); border-right:2px solid var(--ac); }
+.cp-corner.bl { bottom:10px; left:10px; border-bottom:2px solid var(--ac2); border-left:2px solid var(--ac2); }
+.cp-corner.br { bottom:10px; right:10px; border-bottom:2px solid var(--ac2); border-right:2px solid var(--ac2); }
 
-        h1 { font-size: 4rem; margin-bottom: 10px; }
-        p { max-width: 600px; line-height: 1.6; font-size: 1.1rem; margin-bottom: 30px; }
+.landing { position:relative; z-index:10; text-align:center; max-width:800px; width:100%; }
 
-        .buttons { display: flex; gap: 20px; margin-bottom: 50px; }
-        
-        .btn {
-            padding: 15px 40px;
-            border-radius: 30px;
-            font-weight: bold;
-            text-decoration: none;
-            cursor: pointer;
-            border: none;
-            font-size: 1.1rem;
-            transition: 0.3s;
-        }
+.collab-badge {
+  display: inline-block;
+  padding: 18px 40px;
+  background: linear-gradient(135deg, var(--ac), var(--ac2));
+  color: #000;
+  font-weight: 900;
+  font-size: 18px;
+  letter-spacing: 3px;
+  border-radius: 50px;
+  margin-bottom: 24px;
+  box-shadow: 0 0 40px rgba(34, 197, 94, 0.5), 0 0 20px rgba(249, 115, 22, 0.5);
+  animation: pulse 2s infinite;
+  text-transform: uppercase;
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 40px rgba(34, 197, 94, 0.5), 0 0 20px rgba(249, 115, 22, 0.5); }
+  50% { transform: scale(1.03); box-shadow: 0 0 60px rgba(34, 197, 94, 0.8), 0 0 30px rgba(249, 115, 22, 0.8); }
+}
 
-        .btn-download { background: white; color: #11998e; }
-        .btn-login { background: rgba(0,0,0,0.3); color: white; border: 1px solid white; }
-        .btn:hover { transform: scale(1.05); }
+.logo { font-size: 72px; margin-bottom: 10px; animation: float 3s ease-in-out infinite; }
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
 
-        .features {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-            width: 80%;
-            margin-bottom: 40px;
-        }
+.title { 
+  font-size: 36px; 
+  font-weight: 900; 
+  background: linear-gradient(135deg, var(--ac), var(--ac2)); 
+  -webkit-background-clip: text; 
+  -webkit-text-fill-color: transparent; 
+  margin-bottom: 12px; 
+  letter-spacing: 4px; 
+}
 
-        .card {
-            background: rgba(255,255,255,0.2);
-            padding: 20px;
-            border-radius: 15px;
-            backdrop-filter: blur(5px);
-        }
+.subtitle { 
+  font-size: 14px; 
+  color: var(--td); 
+  margin-bottom: 32px; 
+  line-height: 1.6; 
+}
 
-        .support { margin-top: 20px; font-size: 0.9rem; opacity: 0.8; }
-    </style>
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 32px;
+  text-align: left;
+}
+.feature-card {
+  background: rgba(34, 197, 94, 0.05);
+  border: 1px solid var(--gb);
+  border-radius: 16px;
+  padding: 16px;
+  transition: 0.2s;
+}
+.feature-card:hover {
+  border-color: var(--ac2);
+  box-shadow: 0 0 20px rgba(249, 115, 22, 0.2);
+  transform: translateY(-2px);
+}
+.feature-card .icon {
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+.feature-card .title-text {
+  font-size: 14px;
+  font-weight: 900;
+  color: var(--ac);
+  margin-bottom: 4px;
+}
+.feature-card .desc {
+  font-size: 11px;
+  color: var(--td);
+  line-height: 1.4;
+}
+
+.buttons { display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+.btn { 
+  padding: 16px 24px; 
+  border-radius: 14px; 
+  font-weight: 900; 
+  font-size: 15px; 
+  letter-spacing: 2px; 
+  cursor: pointer; 
+  border: none; 
+  font-family: inherit; 
+  transition: 0.2s; 
+  text-transform: uppercase; 
+}
+.btn-primary { 
+  background: linear-gradient(135deg, var(--ac), var(--ac2)); 
+  color: #000; 
+  box-shadow: 0 0 20px rgba(34, 197, 94, 0.5); 
+}
+.btn-primary:hover { transform: scale(1.02); box-shadow: 0 0 30px rgba(249, 115, 22, 0.7); }
+.btn-secondary { 
+  background: var(--glass); 
+  border: 1px solid var(--gb); 
+  color: var(--tx); 
+}
+.btn-secondary:hover { background: rgba(34, 197, 94, 0.1); }
+
+.footer { position: fixed; bottom: 20px; left: 0; right: 0; text-align: center; font-size: 10px; color: var(--tm); z-index: 10; letter-spacing: 2px; }
+
+@media (max-width: 600px) {
+  .title { font-size: 28px; }
+  .collab-badge { font-size: 13px; padding: 12px 20px; }
+  .logo { font-size: 56px; }
+  .features-grid { grid-template-columns: 1fr; }
+}
+</style>
 </head>
 <body>
 
-    <h1>BelugaCord 😼</h1>
-    <p>
-        Анонимный мессенджер нового поколения. E2EE шифрование, работа через белые списки и полная защита данных. 
-        Ваши сообщения не увидит никто, даже мы.
-    </p>
+<div class="cp-corner tl"></div><div class="cp-corner tr"></div><div class="cp-corner bl"></div><div class="cp-corner br"></div>
 
-    <div class="buttons">
-        <button class="btn btn-download" onclick="alert('Ссылка на скачивание скоро будет')">Скачать приложение</button>
-        <a href="/login" class="btn btn-login">Войти</a>
+<div class="landing">
+  <div class="collab-badge">🤝 КОЛЛАБОРАЦИЯ С GudraWorld</div>
+
+  <div class="logo">🐱</div>
+  <div class="title">BELUGACORD</div>
+  <div class="subtitle">
+    Мессенджер для друзей и не только.<br>
+    Мы объединились с <b style="color:var(--ac2)">GudraWorld</b>, чтобы сделать общение ещё круче.
+  </div>
+
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="icon">🌍</div>
+      <div class="title-text">Обновления GudraWorld</div>
+      <div class="desc">Мгновенные уведомления о запуске сервера, тех. работах и новых ивентах.</div>
     </div>
-
-    <div class="features">
-        <div class="card"><h3>🔒 E2EE</h3><p>Сквозное шифрование</p></div>
-        <div class="card"><h3>👻 Анонимность</h3><p>Без номеров телефонов</p></div>
-        <div class="card"><h3>⚡ Скорость</h3><p>Работает везде</p></div>
-        <div class="card"><h3>🛡️ 2FA</h3><p>Умная защита кодами</p></div>
-        <div class="card"><h3>☁️ Облако</h3><p>Безопасный бэкап</p></div>
-        <div class="card"><h3>💎 Стиль</h3><p>Уникальный дизайн</p></div>
+    <div class="feature-card">
+      <div class="icon">💬</div>
+      <div class="title-text">Общение с друзьями</div>
+      <div class="desc">Личные чаты, группы и каналы. Общайся с друзьями и игроками в реальном времени.</div>
     </div>
-
-    <div class="support">
-        Поддержка: <b>belugacordsupport@belugacord.duckdns.org</b>
+    <div class="feature-card">
+      <div class="icon">🎮</div>
+      <div class="title-text">Турниры и ивенты</div>
+      <div class="desc">Участвуй в розыгрышах и турнирах. Призы — монеты, титулы и эксклюзивные фоны.</div>
     </div>
+    <div class="feature-card">
+      <div class="icon">📢</div>
+      <div class="title-text">Официальные каналы</div>
+      <div class="desc">Подпишись на каналы <b>GudraWorld</b> и <b>BelugaCord</b>, чтобы первым узнавать новости.</div>
+    </div>
+    <div class="feature-card">
+      <div class="icon">🛡️</div>
+      <div class="title-text">Своя экономика</div>
+      <div class="desc">Зарабатывай монеты, покупай фоны, рамки и титулы. Всё честно — без казино и лудомании.</div>
+    </div>
+    <div class="feature-card">
+      <div class="icon">📱</div>
+      <div class="title-text">Мобильный интерфейс</div>
+      <div class="desc">Удобный интерфейс для телефона. Все функции под рукой, как в нативном приложении.</div>
+    </div>
+    <div class="feature-card">
+      <div class="icon">🔒</div>
+      <div class="title-text">Полная анонимность</div>
+      <div class="desc">Твои данные защищены. Никаких слежек, рекламы и передачи данных третьим лицам.</div>
+    </div>
+    <div class="feature-card">
+      <div class="icon">🚀</div>
+      <div class="title-text">Скорость и стабильность</div>
+      <div class="desc">Сервер работает на мощном VDS. Сообщения доставляются мгновенно, без лагов.</div>
+    </div>
+  </div>
 
+  <div class="buttons">
+    <button class="btn btn-primary" onclick="goToLogin()">ВОЙТИ</button>
+    <button class="btn btn-secondary" onclick="alert('📱 Мобильное приложение в разработке.\n\nПока что используйте веб-версию!')">СКАЧАТЬ ПРИЛОЖЕНИЕ</button>
+  </div>
+</div>
+
+<div class="footer">BELUGACORD x GudraWorld — 2026</div>
+
+<script>
+const token = localStorage.getItem('bc_token');
+if(token) {
+  const btn = document.querySelector('.btn-primary');
+  btn.textContent = 'ОТКРЫТЬ МЕССЕНДЖЕР';
+  btn.onclick = () => window.location.href = '/app';
+}
+
+function goToLogin() {
+  window.location.href = '/login';
+}
+</script>
 </body>
 </html>
