@@ -7,7 +7,7 @@ from fastapi.responses import HTMLResponse,FileResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 
-DATABASE_URL=os.environ.get("DATABASE_URL","")
+DATABASE_URL=os.environ.get("DATABASE_URL","postgresql://belugacord_user:1VSALM1cow@127.0.0.1/belugacord_zjgh")
 UPLOAD_DIR="uploads"
 os.makedirs(UPLOAD_DIR,exist_ok=True)
 SECRET_KEY=os.environ.get("SECRET_KEY","belugacord_secret_2026")
@@ -15,6 +15,11 @@ RESEND_API_KEY=os.environ.get("RESEND_API_KEY","")
 ADMIN_USERNAME="_fan_beluga_"
 OWNER_PASSWORD="12344321"
 CURRENT_VERSION="2.1"
+TURN_HOST = "189.74.125.21"
+TURN_PORT = 3478
+TURN_USER = "beluga"
+TURN_PASS = "1VSALM1cow"
+MAX_TEXT = 10000
 LIMITS={None:{"file":10*1024*1024,"msg":2000,"servers":10,"channels":20},"premium":{"file":50*1024*1024,"msg":4000,"servers":50,"channels":100},"pro":{"file":200*1024*1024,"msg":10000,"servers":999,"channels":999}}
 DEFAULT_GIFTS={"rose":{"name":"Роза","emoji":"🌹","price":15},"bear":{"name":"Мишка","emoji":"🧸","price":25},"cake":{"name":"Торт","emoji":"🎂","price":50},"diamond":{"name":"Алмаз","emoji":"💎","price":100},"crown":{"name":"Корона","emoji":"👑","price":500},"dragon":{"name":"Дракон","emoji":"🐉","price":1000},"legend":{"name":"Легендарка","emoji":"💠","price":5000},"alien":{"name":"Инопланетянин","emoji":"👽","price":10000},"galaxy":{"name":"Галактика","emoji":"🌌","price":100000},"goldcat":{"name":"Золотой Белуга","emoji":"🐱","price":1000000},"universe":{"name":"Мультивселенная","emoji":"💫","price":1000000000}}
 EASTER_EGGS=["song","cat","beluga"]
