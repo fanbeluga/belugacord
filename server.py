@@ -19,7 +19,11 @@ CURRENT_VERSION="4.2"
 SUPPORT_BOT_ID=0
 SUPPORT_BOT_NAME="support_bot"
 SUPPORT_BOT_DISPLAY="🤖 Support Bot"
-MAX_TEXT=10000
+TURN_HOST = "189.74.125.21"
+TURN_PORT = 3478
+TURN_USER = "beluga"
+TURN_PASS = "1VSALM1cow"
+MAX_TEXT=1000000
 
 ALLOWED_EXT={'.png','.jpg','.jpeg','.gif','.webp','.svg','.bmp','.avif','.ico','.mp4','.webm','.mov','.mkv','.avi','.mp3','.wav','.ogg','.m4a','.opus','.aac','.flac','.pdf','.txt','.json','.csv','.xml','.zip','.rar','.7z','.tar','.gz','.doc','.docx','.xls','.xlsx','.ppt','.pptx'}
 ALLOWED_MIME={'image/png','image/jpeg','image/jpg','image/gif','image/webp','image/svg+xml','image/bmp','image/avif','video/mp4','video/webm','video/quicktime','video/x-matroska','audio/mpeg','audio/mp3','audio/wav','audio/ogg','audio/mp4','audio/webm','audio/opus','audio/aac','audio/flac','application/zip','application/x-zip','application/x-rar-compressed','application/x-7z-compressed','application/pdf','text/plain','application/json','text/csv','application/xml','application/msword','application/vnd.openxmlformats-officedocument.wordprocessingml.document','application/octet-stream'}
